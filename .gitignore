@@ -1,0 +1,54 @@
+# ---------------------------------------------------------------
+# Dark Savior - Deutsches Fan-Projekt
+# Nur Werkzeuge und Dokumentation gehoeren ins Repository.
+# ---------------------------------------------------------------
+
+# Disc-Abbilder / Spieldaten (NICHT veroeffentlichen)
+Original_CD/
+Original_CD_JP/
+Deutsch_Patch/
+Patch_DE/
+SegaSaturnPatcher/
+Buchtest*/
+Menutest*/
+Sanitytest*/
+Umlauttest/
+Fonttest/
+Diagtest/
+_dist/de_track*.bin
+_dist/patch-files-de/
+_dist/_alt_dist_*/
+*.bin
+*.cue
+*.iso
+*.img
+*.chd
+*.wav
+*.raw
+*.bmp
+*.yss
+
+# Fremd-Patch (fremdes Material, nicht weiterverteilen)
+französische Übersetzung/
+
+# Arbeits- und Build-Ordner (regenerierbar / Spieldaten)
+_work/
+_tmp_*
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+
+# Verteilung: Binaries nur als GitHub-Release
+_dist/*.exe
+_dist/*.dsp
+
+# Editor / System
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini
+*.bak
+*.original.bak
+*.log

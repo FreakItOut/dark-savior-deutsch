@@ -1,0 +1,8 @@
+Pruefsummen fuer die deutsche Fassung
+Dark Savior (Europe), Track 1
+
+orig_sha1     = dein UNBEARBEITETES Track-1-Abbild
+deutsch_sha1  = nach dem Patchen
+
+track;groesse_bytes;orig_sha1;deutsch_sha1
+1;113646288;f620789ddec4023d24cf6f4f63072d847ab1e87b;ee4b781c74959b4ba452fea5efcc007ef39b16f5

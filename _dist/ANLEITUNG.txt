@@ -1,0 +1,141 @@
+﻿DARK SAVIOR — DEUTSCHE FASSUNG (FAN-ÜBERSETZUNG)
+=================================================
+
+Patcher für die eigene PAL/EU-Disc. Es werden KEINE Disc-Images
+weitergegeben oder veröffentlicht — der Patcher schreibt die Übersetzung
+in deine eigenen Abbilder.
+
+                       *** NUR PRIVATER GEBRAUCH ***
+
+Version 1.0 (2026-11-30) · Region PAL/Europe · eine Disc (Track 1 + 2)
+
+
+1. Was du brauchst
+------------------
+  * Deine eigene Dark-Savior-Disc (Europa/PAL), ausgelesen als
+    rohes BIN/CUE-Abbild: 2352 Bytes pro Sektor, Track 1 (Daten) und
+    Track 2 (Audio).
+  * Windows 10/11 — die EXE braucht kein installiertes Python.
+
+  Die Dateien müssen so heißen bzw. in der CUE stehen wie beim Original,
+  zum Beispiel:
+
+      Dark Savior (Europe).cue
+      Dark Savior (Europe) (Track 1).bin     (113.646.288 Bytes)
+      Dark Savior (Europe) (Track 2).bin     (263.440.464 Bytes)
+
+
+2. Schnellstart
+---------------
+  1. DS_Deutsch_Patcher.exe starten.
+  2. „Disc automatisch finden …" → Ordner mit der eigenen Disc wählen.
+     Alternativ die (Track 1)-BIN über „Wählen …" eintragen.
+     Track 2 (Audio) wird automatisch erkannt.
+  3. „Nur prüfen (nichts ändern)" ankreuzen und starten — ändert nichts.
+  4. „Patch anwenden".
+
+  Modus:
+    „Direkt ersetzen"        Original wird ersetzt (*.original.bak als
+                             Sicherung wird automatisch angelegt).
+    „Neue Dateien schreiben" schreibt neue Dateien (empfohlen), optional
+                             mit .cue und kopiertem Audio-Track.
+
+  Ergebnis (Modus „Neue Dateien schreiben") im selben Ordner:
+
+      Dark Savior (Europe) (Deutsch).bin             (gepatchter Track 1)
+      Dark Savior (Europe) (Deutsch) (Track 2).bin   (Audio, unverändert)
+      Dark Savior (Europe) (Deutsch).cue
+
+  Die neue CUE im Emulator öffnen (PAL/EU). Track 2 ist der originale
+  EU-Audio-Track — die PAL-Musik bleibt erhalten.
+
+
+3. Benutzung ohne EXE (Python)
+------------------------------
+  python ds_deutsch_patcher.py --auto "C:\Spiele\Dark Savior"
+  python ds_deutsch_patcher.py --auto "C:\Spiele\Dark Savior" --check-only
+
+  Weitere Optionen:
+    --track1 DATEI --track2 DATEI   einzelne Dateien angeben
+    --out-dir ORDNER                Zielordner für die neue Datei
+    --mode inplace                  Original ersetzen (*.original.bak)
+    --force                         abweichende Gesamt-Prüfsumme
+                                    akzeptieren (Block-CRC prüft weiter)
+    --info                          Inhalt der Patch-Datei anzeigen
+
+  Die Patch-Datei ds_deutsch_patch.dsp muss neben dem Skript liegen.
+
+
+4. Was der Patcher genau macht
+------------------------------
+  Die Patch-Datei enthält ausschließlich:
+
+    * die Byte-Offsets der geänderten Bereiche,
+    * deren Länge,
+    * eine CRC32 der ORIGINAL-Bytes jedes Bereichs (Integritätsprüfung),
+    * die deutschen Ersatz-Bytes,
+    * SHA-1 der Original- und der Zielspur (nur zur Identifikation).
+
+  Keine Original-Spieldaten. Beim Patchen wird jeder Block gegen seine
+  CRC geprüft; erst wenn alle Blöcke passen, wird geschrieben. Danach
+  wird die fertige Datei über die SHA-1 mit dem erwarteten Abbild
+  verglichen. Passt etwas nicht, wird nichts geschrieben bzw. die Datei
+  als defekt gemeldet.
+
+  Umfang: 65 Regionen, 110.006 Bytes (0,097 % der Disc).
+
+
+5. Prüfsummen
+-------------
+  Original Track 1 (PAL/EU):
+    SHA-1   f620789ddec4023d24cf6f4f63072d847ab1e87b
+    Größe   113.646.288 Bytes
+
+  Nach dem Patchen (deutsch):
+    SHA-1   ee4b781c74959b4ba452fea5efcc007ef39b16f5
+
+  Die gleichen Werte stehen in sha1_checkliste.txt.
+
+
+6. Problemhilfe
+---------------
+  „Größe passt nicht"
+      Kein rohes 2352-Byte-Abbild (z. B. ISO/2048-Rip) oder falsche
+      Disc. Bitte das BIN aus der eigenen CUE verwenden.
+
+  „Blöcke passen nicht (CRC)"
+      Andere Revision/Region des Spiels. Es wurde nichts geschrieben.
+
+  „Gesamt-Prüfsumme ABWEICHEND"
+      Manche Ripper erzeugen eine leicht andere Gesamtsumme. Wenn du
+      sicher bist, dass das Abbild in Ordnung ist, mit --force starten
+      (die einzelnen Blöcke werden weiterhin per CRC geprüft).
+
+  Der Emulator zeigt alten Text?
+      Emulator komplett schließen und die neue CUE frisch laden.
+      Keinen alten Save-State verwenden — der enthält den alten
+      Bildschirm- und Speicherzustand.
+
+
+7. Zum Umfang der Übersetzung
+-----------------------------
+  * Alle 2.816 Dialoge sind deutsch (Round-Trip byte-exakt geprüft).
+  * Item-Buch (DATA-Seite): 228 Einträge, Namen und Beschreibungen.
+  * Speicher-/Datei-Menü, Ortsnamen und Systemtexte sind deutsch.
+  * Echte Umlaute in Dialogen und Buch. Im Speichermenü steht bewusst
+    „Entf." statt „Löschen": Die dort verwendete Schrift liegt nicht
+    auf der Disc (Laufzeit-/BIOS-Font), ein „ö" ist dort nicht
+    einbaubar. Alle übrigen Texte nutzen echte Umlaute.
+  * Längenregel: kein Text ist länger als der verfügbare Platz; es
+    werden keine benachbarten Spieldaten überschrieben.
+
+
+8. Rechtliches
+--------------
+  Privates Fan-Projekt, ohne Verbindung zu SEGA.
+
+  * Nur für den privaten Gebrauch mit der eigenen, legal erworbenen
+    PAL/EU-Kopie.
+  * KEINE Weitergabe von Original- oder gepatchten Disc-Images.
+  * Dark Savior und alle Marken gehören SEGA. Diese Übersetzung ist
+    Fan-Inhalt und kein offizielles Produkt.
